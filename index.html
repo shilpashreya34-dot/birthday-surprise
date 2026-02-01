@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #ff4e8a, #ff8ccf);
+    color: white;
+    text-align: center;
+    overflow-x: hidden;
+}
+
+h1 {
+    font-size: 3.2em;
+    margin-top: 30px;
+}
+
+#typing {
+    font-size: 1.4em;
+    margin-top: 15px;
+    min-height: 40px;
+}
+
+.countdown {
+    font-size: 1.6em;
+    margin: 25px 0;
+}
+
+.card {
+    background: rgba(255,255,255,0.18);
+    padding: 30px;
+    border-radius: 20px;
+    margin: 30px auto;
+    width: 85%;
+    max-width: 600px;
+}
+
+.gifts span {
+    font-size: 2.8em;
+    margin: 12px;
+    display: inline-block;
+}
+
+.gallery img {
+    width: 160px;
+    height: 160px;
+    border-radius: 15px;
+    object-fit: cover;
+    margin: 10px;
+    box-shadow: 0 8px 15px rgba(0,0,0,0.3);
+}
+
+footer {
+    margin: 40px 0;
+    font-size: 1.1em;
+}
+
+.heart {
+    position: fixed;
+    bottom: 0;
+    font-size: 22px;
+    animation: floatUp 6s linear infinite;
+    opacity: 0.8;
+}
+
+@keyframes floatUp {
+    0% { transform: translateY(0); opacity: 1; }
+    100% { transform: translateY(-800px); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<audio id="bgMusic" loop>
+  <source src="happy_birthday.mp3" type="audio/mpeg">
+</audio>
+
+<button onclick="playMusic()" style="
+  padding:12px 24px;
+  font-size:16px;
+  border-radius:20px;
+  border:none;
+  background:#ff69b4;
+  color:white;
+  cursor:pointer;">
+🎵 Tap to Play Music
+</button>
+
+<script>
+function playMusic() {
+  document.getElementById("bgMusic").play();
+}
+</script>
+
+
+<h1>🎉 Happy 21st Birthday 🎉</h1>
+<h2>Dear <span style="color:#ffe600;">SMRUTI</span></h2>
+<h3 style="margin-top:5px;">(ASHISH ❤️)</h3>
+
+<div id="typing"></div>
+
+<div class="countdown" id="countdown"></div>
+
+<div class="card">
+    <p>
+        Happy Birthday to the most amazing person I know!
+        you are a true gem 
+        stay awesome and keep shining bright.
+        be healthy and happy & Handsome always.
+    </p>
+
+    <h3>🎁 Virtual Gifts Just for You, ASHISH 🎁</h3>
+    <div class="gifts">
+        <span>🎂</span>
+        <span>🎧</span>
+        <span>📱</span>
+        <span>🎮</span>
+        <span>💖</span>
+    </div>
+
+    <p>
+        May your 21st year bring love, peace, success,  
+        beautiful memories, and everything your heart desires.
+    </p>
+</div>
+
+<h3>📸 Some Special Moments</h3>
+<div class="gallery">
+    <img src="photo1.jpg">
+    <img src="photo2.jpg">
+    <img src="photo3.png">
+</div>
+
+<footer>
+    Made with endless ❤️ for SMRUTI (ASHISH)
+</footer>
+
+<script>
+/* Typing Effect */
+const text = "I want to say you that you look like Doremon 💕";
+let index = 0;
+
+function typingEffect() {
+    if (index < text.length) {
+        document.getElementById("typing").innerHTML += text.charAt(index);
+        index++;
+        setTimeout(typingEffect, 80);
+    }
+}
+typingEffect();
+
+/* Countdown Timer */
+const birthday = new Date("February 14, 2026 00:00:00").getTime();
+
+setInterval(() => {
+    const now = new Date().getTime();
+    const diff = birthday - now;
+
+    if (diff > 0) {
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const minutes = Math.floor((diff / (1000 * 60)) % 60);
+        const seconds = Math.floor((diff / 1000) % 60);
+
+        document.getElementById("countdown").innerHTML =
+            `⏳ ${days}d ${hours}h ${minutes}m ${seconds}s left`;
+    } else {
+        document.getElementById("countdown").innerHTML = "🎉 Happy Birthday SMRUTI 🎉";
+    }
+}, 1000);
+
+/* Floating Hearts */
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (4 + Math.random() * 3) + "s";
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 6000);
+}
+setInterval(createHeart, 300);
+</script>
+
+</body>
+</html>
